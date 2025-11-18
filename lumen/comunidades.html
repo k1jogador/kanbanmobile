@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumen - Comunidades</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#4A90E2',
+                            'light-blue': '#E9F2FC',
+                            green: '#50E3C2',
+                            'light-green': '#EAFBF7',
+                            orange: '#F5A623',
+                            'light-orange': '#FEF6E8',
+                            purple: '#6D28D9',
+                            'light-purple': '#F5F3FF',
+                        },
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 transition-colors duration-300">
+    <div id="app" class="p-4 sm:p-6 lg:p-8 max-w-screen-2xl mx-auto">
+        
+        <!-- CABEÇALHO CORRIGIDO E RESPONSIVO -->
+        <header class="flex flex-wrap sm:flex-nowrap justify-between items-center pb-4 border-b border-gray-200 dark:border-gray-700">
+            <!-- Lado Esquerdo: Logo e Navegação Desktop -->
+            <div class="flex items-center space-x-8">
+                <h1 class="text-3xl font-bold text-brand-blue dark:text-white">lumen</h1>
+                <!-- Navegação para telas médias e grandes (md e acima) -->
+                <nav class="hidden md:flex">
+                    <ul class="flex space-x-8 text-lg font-medium text-gray-500 dark:text-gray-400">
+                        <li><a href="index.html" class="hover:text-brand-blue dark:hover:text-white">home</a></li>
+                        <li><a href="comunidades.html" class="text-brand-blue dark:text-white border-b-2 border-brand-blue pb-1">comunidades</a></li>
+                        <li><a href="acervo.html" class="hover:text-brand-blue dark:hover:text-white">acervo</a></li>
+                        <li><a href="overview.html" class="hover:text-brand-blue dark:hover:text-white">overview</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- Lado Direito: Busca, Notificações, Perfil e Botão Mobile -->
+            <div class="flex items-center space-x-4 mt-4 sm:mt-0">
+                <!-- Barra de Busca (Desktop) -->
+                <div class="relative hidden md:block">
+                    <input type="text" placeholder="Procurar..." class="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full py-2 px-4 pl-10 w-64 focus:outline-none focus:ring-2 focus:ring-brand-blue">
+                    <svg class="w-5 h-5 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                </div>
+                <!-- Ícone de Notificações -->
+                <button class="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Notificações">
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                </button>
+                <!-- Avatar do Usuário -->
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center text-white font-bold">
+                        JA
+                    </div>
+                    <span class="font-medium hidden sm:inline">Joãozinho Ab.</span>
+                </div>
+                
+                <!-- Botão do Menu Hambúrguer (visível apenas em telas pequenas) -->
+                <button id="mobile-menu-button" class="p-2 rounded-md md:hidden hover:bg-gray-100 dark:hover:bg-gray-800" aria-label="Abrir menu">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                </button>
+            </div>
+        </header>
+        
+        <!-- MENU MOBILE (escondido por padrão) -->
+        <nav id="mobile-menu" class="hidden md:hidden w-full pb-4">
+            <ul class="flex flex-col space-y-2">
+                <li><a href="index.html" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">home</a></li>
+                <li><a href="comunidades.html" class="block py-2 px-3 rounded-lg bg-brand-light-blue text-brand-blue dark:bg-gray-800 dark:text-white">comunidades</a></li>
+                <li><a href="acervo.html" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">acervo</a></li>
+                <li><a href="overview.html" class="block py-2 px-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">overview</a></li>
+            </ul>
+        </nav>
+
+        <!-- Conteúdo Principal -->
+        <main class="mt-8 grid grid-cols-1 lg:grid-cols-4 gap-8">
+            <!-- Coluna Principal (Centro) - Feed da Comunidade -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- RF0009: Adicionar Publicação -->
+                <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm">
+                    <textarea class="w-full p-2 bg-gray-100 dark:bg-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-blue" rows="3" placeholder="No que você está pensando, Joãozinho?"></textarea>
+                    <div class="flex justify-end mt-2">
+                        <button class="bg-brand-blue text-white font-bold py-2 px-6 rounded-full hover:bg-blue-600 transition-all">Publicar</button>
+                    </div>
+                </div>
+
+                <!-- Feed -->
+                <div class="space-y-6">
+                    <!-- Post 1 -->
+                    <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center font-bold text-white">CP</div>
+                            <div>
+                                <p class="font-semibold">Carla Pires</p>
+                                <p class="text-sm text-gray-500">2 horas atrás</p>
+                            </div>
+                        </div>
+                        <p class="mt-4">Alguém tem um bom resumo sobre a Revolução Francesa? A prova do Joãozinho é em 3 dias e eu queria ajudar!</p>
+                        <!-- RF0014: Comentários e Curtidas -->
+                        <div class="flex items-center space-x-6 mt-4 pt-2 border-t dark:border-gray-700">
+                            <button class="flex items-center space-x-1 text-gray-500 hover:text-brand-blue">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M7 10v12-5l-5.27-5.27a.9.9 0 0 1 0-1.27l1.27-1.27a.9.9 0 0 1 1.27 0L7 5Z"/><path d="M7 10V5a2 2 0 1 1 4 0v10h4.5a2.5 2.5 0 0 1 2.5 2.5v0a2.5 2.5 0 0 1-2.5 2.5h-3.36"/></svg>
+                                <span>12</span>
+                            </button>
+                             <button class="flex items-center space-x-1 text-gray-500 hover:text-brand-blue">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg>
+                                <span>5</span>
+                            </button>
+                        </div>
+                    </div>
+                     <!-- Post 2 -->
+                     <div class="bg-white dark:bg-gray-800 p-4 rounded-2xl shadow-sm">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center font-bold text-white">RM</div>
+                            <div>
+                                <p class="font-semibold">Roberto Mendes</p>
+                                <p class="text-sm text-gray-500">5 horas atrás</p>
+                            </div>
+                        </div>
+                        <p class="mt-4">Pessoal, encontrei um simulado de química incrível. Acho que vai ajudar muito para o trabalho da galera. O link tá aqui: <a href="#" class="text-brand-blue hover:underline">simulado-quimica.com</a></p>
+                        <div class="flex items-center space-x-6 mt-4 pt-2 border-t dark:border-gray-700">
+                             <button class="flex items-center space-x-1 text-gray-500 hover:text-brand-blue">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M7 10v12-5l-5.27-5.27a.9.9 0 0 1 0-1.27l1.27-1.27a.9.9 0 0 1 1.27 0L7 5Z"/><path d="M7 10V5a2 2 0 1 1 4 0v10h4.5a2.5 2.5 0 0 1 2.5 2.5v0a2.5 2.5 0 0 1-2.5 2.5h-3.36"/></svg>
+                                <span>28</span>
+                            </button>
+                             <button class="flex items-center space-x-1 text-gray-500 hover:text-brand-blue">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="m3 21 1.9-5.7a8.5 8.5 0 1 1 3.8 3.8z"/></svg>
+                                <span>15</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Coluna Direita - Informações da Comunidade -->
+            <aside class="lg:col-span-2 space-y-6">
+                <!-- RF0007 & RF0008: Minhas Comunidades e Criar Nova -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm">
+                    <h3 class="text-xl font-bold">Minhas Comunidades</h3>
+                    <ul class="space-y-3 mt-4">
+                        <li class="font-semibold bg-brand-light-purple dark:bg-purple-900/50 p-3 rounded-lg">🚀 Feras do ENEM</li>
+                        <li class="p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">📚 Foco em Redação</li>
+                        <li class="p-3 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">⚛️ Exatas na Veia</li>
+                    </ul>
+                    <button class="mt-4 w-full bg-brand-purple text-white font-bold py-3 rounded-lg hover:bg-purple-700 transition-all">Criar Comunidade</button>
+                </div>
+
+                 <!-- Descobrir Novas Comunidades -->
+                 <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm">
+                    <h3 class="text-xl font-bold">Descobrir</h3>
+                    <ul class="space-y-3 mt-4">
+                       <li class="flex items-center justify-between p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                           <span>🧐 Vestibular UERJ</span>
+                           <button class="text-sm bg-brand-blue text-white font-semibold py-1 px-3 rounded-full">Entrar</button>
+                       </li>
+                       <li class="flex items-center justify-between p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700">
+                           <span>🌍 Humanas para Concursos</span>
+                           <button class="text-sm bg-brand-blue text-white font-semibold py-1 px-3 rounded-full">Entrar</button>
+                       </li>
+                    </ul>
+                </div>
+                
+                <!-- RF0017: Ranking de Participação -->
+                <div class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-sm">
+                    <h3 class="text-xl font-bold">🏆 Ranking da Comunidade</h3>
+                    <ul class="space-y-3 mt-4">
+                        <li class="flex items-center space-x-3">
+                            <span class="font-bold">1.</span>
+                            <div class="w-8 h-8 bg-orange-500 rounded-full flex items-center justify-center font-bold text-white text-sm">RM</div>
+                            <span>Roberto Mendes</span>
+                            <span class="ml-auto font-semibold text-amber-500">1250 pts</span>
+                        </li>
+                         <li class="flex items-center space-x-3">
+                            <span class="font-bold">2.</span>
+                            <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center font-bold text-white text-sm">CP</div>
+                            <span>Carla Pires</span>
+                            <span class="ml-auto font-semibold text-amber-500">1100 pts</span>
+                        </li>
+                         <li class="flex items-center space-x-3">
+                            <span class="font-bold">3.</span>
+                            <div class="w-8 h-8 bg-purple-600 rounded-full flex items-center justify-center font-bold text-white text-sm">JA</div>
+                            <span>Joãozinho Ab. (Você)</span>
+                            <span class="ml-auto font-semibold text-amber-500">980 pts</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Seletor de Tema -->
+    <div class="fixed bottom-4 right-4">
+        <button id="theme-toggle" class="bg-white dark:bg-gray-800 p-3 rounded-full shadow-lg border dark:border-gray-700">
+            <svg id="theme-toggle-dark-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+            <svg id="theme-toggle-light-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg>
+        </button>
+    </div>
+
+    <script>
+        // SCRIPT DO SELETOR DE TEMA
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+            themeToggleLightIcon.classList.remove('hidden');
+        } else {
+            document.documentElement.classList.remove('dark');
+            themeToggleDarkIcon.classList.remove('hidden');
+        }
+
+        themeToggleBtn.addEventListener('click', function() {
+            themeToggleDarkIcon.classList.toggle('hidden');
+            themeToggleLightIcon.classList.toggle('hidden');
+
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+            }
+        });
+        
+        // SCRIPT PARA O MENU MOBILE
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
